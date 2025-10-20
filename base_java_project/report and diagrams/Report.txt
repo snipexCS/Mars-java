@@ -1,0 +1,35 @@
+Niyazimbetov Dilshodbek 21850529
+
+NOTE
+i have some math classes in my code  like Math.class , MathExtra.class, when i  started doing assgiemnt the file Commsgenerator was not running well on older versions of java particularly the math function which i saw in errors so since i want allowed to modify the CommsGenerator files i just manually wrote them.
+
+
+
+Explanations 
+(e) Observer pattern: it is managing a communication betwweb my Probe object and the MarsSciSat controller .Each probe registers the satellite as an observer through the registerObserver() method.when a probe does somithing like event such as moving it will call notifyObserver(). The MarsSciSat class implements the Observer interface and receives updates by update() method and then it writes messages to diagnostic.txt file.This design ensures that in the future i could add more observers without modifying Probe class
+
+(f)State Pattern:models diffrent operations of each Probe. i have 3 states
+LowPowerState - it shows kind of idle mode meaning it consumes as little power as possible meaning no mvement 
+MovingState - Controling movement towards target when the goal is reasched it will swtich back to LowPowerState
+MeasurungState - Handling ongoing measurements like windsoeed temp after done it will go to LowPowerState
+
+It is really convinient to add more states in future like charging state , error state , or self destrroying state without modifying existing code
+
+Classes responsibilities 
+Demo - it is entry point reads messages from Commsgenerator
+
+CommsGenerator - this class is provided , it is generating random messages from Mars 
+
+MarsSciSat - Central controller and observer , processes messages , logs , probe states 
+
+Probe - it is abstract defines common methods for all probes , like id , type and history
+
+ProbeState - interface it is defining some methods like performAction ,enterState this methods are used in different states
+
+AllStateClasses - they are implementing some behaviours like moving , idling 
+
+Observer - interface defines update method to recieves updates from MarsSciSat
+
+Subject - interface defines methods for removing , and notifying observers
+
+
